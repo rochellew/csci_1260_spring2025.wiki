@@ -162,3 +162,134 @@ classDiagram
 
 > 🧙 *Wizard Wisdom*: Make sure that you're following the naming conventions of the UML diagram (e.g., for the `BloomSeason` property in the `Plant` class, that line of code might look like the following: `public string BloomSeason { get; set; }`). Failure to follow the proper naming convention for these properties will result in some issues for you later in this walkthrough.
 
+## Step 2: Displaying Example Data in Blazor
+
+Now that we have a model, let's add a *Service* to the Blazor project to use these classes to show some data on a webpage.
+
+1. Ensure that you are working with the `TomeBlazorProject` project in the solution explorer.
+2. Add a new class to the Blazor project called `OrganismService`.
+3. Paste or write the following code into `OrganismService.cs`.
+
+```cs
+using TomeLibraryProject;
+
+namespace TomeBlazorProject.Services
+{
+    public class OrganismService
+    {
+        public Creature GetSampleCreature() => new Creature
+        {
+            Name = "Skywhale",
+            ImageUrl = "https://t4.ftcdn.net/jpg/08/28/33/25/360_F_828332571_NeEXZmhJ19tQ2CybnLwLPEUTQ7WtRbMr.jpg",
+            Description = "A gentle giant that floats above the clouds.",
+            Habitat = "Sky Isles",
+            IsHostile = false,
+            Rarity = Rarity.Legendary
+        };
+
+        public Plant GetSamplePlant() => new Plant
+        {
+            Name = "Moonblossom",
+            ImageUrl = "https://www.socalcamelliasociety.org/Camelliae%20Floris%20Bibliotheca/images/Moon%20Blossom.jpg",
+            Description = "A glowing flower that only blooms at night.",
+            IsMedicinal = true,
+            BloomSeason = "Winter",
+            IsPoisonous = false,
+            Rarity = Rarity.Rare
+        };
+    }
+}
+```
+
+> 🧙 *Wizard Wisdom*: While we will be changing the functionality of this service later, it is useful for now to generate a new object of the `Plant` and `Creature` type and return it (e.g., the `=> new Plant` code means that `GetSamplePlant()` will return a new `Plant` object that is instantiated via the code inside the braces. 
+
+4. Register the service in `Program.cs` in the Blazor project by pasting the following code after the `var builder = WebApplication.CreateBuilder(args);` line and before the `var app = builder.Build();` line. 
+
+```cs
+builder.Services.AddSingleton<OrganismService>();
+```
+
+> 🧙 *Wizard Wisdom*: Registering a service with your app essentially tells Blazor that you want to use that class anywhere in the app. Depending on the lifecycle you choose (in our case a singleton), Blazor will then make it available as needed per that lifecycle. 
+
+5. Display the data with `Home.razor` by replacing the contents of `Home.razor` with the following code.
+    * `Home.razor` can be found in `/Components/Pages` in your Blazor project.
+
+```razor
+@page "/"
+@inject TomeBlazorProject.Services.OrganismService OrganismService
+
+<h1>Magical Field Guide</h1>
+
+<h2>Creature</h2>
+<div class="organism-card">
+    <h3>@Creature.Name (@Creature.Rarity)</h3>
+    <img src="@Creature.ImageUrl" alt="@Creature.Name" />
+    <p>@Creature.Description</p>
+    <p><strong>Habitat:</strong> @Creature.Habitat</p>
+    <p><strong>Hostile:</strong> @(Creature.IsHostile ? "Yes" : "No")</p>
+</div>
+
+<h2>Plant</h2>
+<div class="organism-card">
+    <h3>@Plant.Name (@Plant.Rarity)</h3>
+    <img src="@Plant.ImageUrl" alt="@Plant.Name" />
+    <p>@Plant.Description</p>
+    <p><strong>Bloom Season:</strong> @Plant.BloomSeason</p>
+    <p><strong>Medicinal:</strong> @(Plant.IsMedicinal ? "Yes" : "No")</p>
+    <p><strong>Poisonous:</strong> @(Plant.IsPoisonous ? "Yes" : "No")</p>
+</div>
+
+
+@code {
+    private Creature Creature;
+    private Plant Plant;
+
+    protected override void OnInitialized()
+    {
+        Creature = OrganismService.GetSampleCreature();
+        Plant = OrganismService.GetSamplePlant();
+    }
+}
+```
+
+6. You should have a file called `app.css` in the `wwwroot` directory in your Blazor project. This CSS file is linked by default in `/Components/App.razor`. Add the following code to `app.css`. 
+
+```css
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9f9f9;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+h1, h2, h3 {
+    color: #2c3e50;
+}
+
+div {
+    margin-bottom: 2rem;
+}
+
+.organism-card {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    max-width: 600px;
+    margin: 1rem auto;
+    text-align: center;
+}
+
+.organism-card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+.organism-card p {
+    margin: 0.5rem 0;
+}
+```
