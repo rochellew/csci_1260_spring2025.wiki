@@ -10,7 +10,7 @@
 <img src="https://github.com/user-attachments/assets/73ef002b-aa6b-4a07-a9da-c4d317e1900e" width = 100 alt="NPC art by William H. Rochelle">
 </p>
 
-# Task 1 - Setting Up the Project
+# Task 1 - Setting Up the Solution
 
 For your first task, we will be performing a simple setup of a blank Blazor application. The steps below will describe what you should do, as well as explain what the various components of a .NET project are. 
 
@@ -74,3 +74,91 @@ By adding a reference to our newly-created class library project, we can allow o
 You now have a project reference to your class library in the Blazor project! To verify that this worked, in the Blazor Project, expand the 'Dependencies' dropdown, then 'Projects', and you should see `TomeLibraryProject` listed.
 
 > 🧙 *Wizard Wisdom*: While we don't have any code written in either project yet, getting the references set up will help us out in the long run. The next steps of the walkthrough will detail setting up the class library and displaying some basic information via the Blazor app.
+
+# Task 2: Adding Models to the Library & Basic Blazor Output
+
+The bones of the project have been laid out, and now it's time to add some functionality. 
+
+## Step 1: Adding Models to the Class Library
+
+Make sure that for this section, you're paying attention to which project you're adding files to. Because they're both open in the Solution Explorer, it's important to keep track of what you're working on. 
+
+> 🧙 *Wizard Wisdom*: It can be helpful to collapse the dropdown of the project you're NOT working on in the Solution Explorer to keep it out of mind for the moment.
+
+1. Your class library may have a `.cs` file inside of it (likely called `Class1.cs`). Delete this file if it exists.
+2. For each of the classes in the following UML diagram, right-click on the class library project, and select `Add` -> `Class` and make sure that 'Class' or 'Interface' is selected depending on what you're adding.
+    * Note that the `Rarity` class is labeled as an `enumeration` or `enum`. Add a new class called `Rarity`. The next step will discuss implementing an `enum` in its own class file. 
+3. After adding each of the classes and interfaces, add the **properties** shown in the UML. Make sure that you're paying attention to their accessibility (`+` means `public`) and that the relationships between classes are being implemented properly. 
+    * Change the `internal` keyword in all of the added classes/interfaces to the `public` keyword.
+    * Change the `class` keyword in `Rarity.cs` to the `enum` keyword. See below for the contents of `Rarity.cs`. 
+
+```cs
+namespace TomeLibraryProject
+{
+    public enum Rarity
+    {
+        Common, Uncommon, Rare, Legendary, Mythical
+    }
+}
+```
+
+> 🧙 *Wizard Wisdom*: Make sure you are creating the attributes of the classes as **properties** with a `public` modifier and a `{ get; set; }` after each one. You can type `prop` and hit the tab key in Visual Studio if you'd like a keyboard shortcut.
+
+```mermaid
+classDiagram
+    class Rarity {
+        <<enumeration>>
+        Common
+        Uncommon
+        Rare
+        Legendary
+        Mythical
+    }
+
+    class IOrganism {
+        +string Name
+        +string ImageUrl
+        +string Description
+        +Rarity Rarity
+    }
+
+    class ICreature {
+        +string Habitat
+        +bool IsHostile
+    }
+
+    class IPlant {
+        +bool IsMedicinal
+        +string BloomSeason
+        +bool IsPoisonous
+    }
+
+    class Creature {
+        +string Name
+        +string ImageUrl
+        +string Description
+        +Rarity Rarity
+        +string Habitat
+        +bool IsHostile
+    }
+
+    class Plant {
+        +string Name
+        +string ImageUrl
+        +string Description
+        +Rarity Rarity
+        +bool IsMedicinal
+        +string BloomSeason
+        +bool IsPoisonous
+    }
+
+    Rarity <|-- IOrganism
+    ICreature --|> IOrganism
+    IPlant --|> IOrganism
+
+    Creature ..|> ICreature
+    Plant ..|> IPlant
+```
+
+> 🧙 *Wizard Wisdom*: Make sure that you're following the naming conventions of the UML diagram (e.g., for the `BloomSeason` property in the `Plant` class, that line of code might look like the following: `public string BloomSeason { get; set; }`). Failure to follow the proper naming convention for these properties will result in some issues for you later in this walkthrough.
+
