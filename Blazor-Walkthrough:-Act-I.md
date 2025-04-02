@@ -296,6 +296,9 @@ div {
 
 > 🧙 *Wizard Wisdom*: Feel free to change any of this CSS to be to your liking. The `organism-card` classes are not necessary in your HTML, and are simply included in this walkthrough as a styling baseline/example.
 
+7. Run the Blazor project and verify that you can see the two objects displayed in the browser. If you can, congratulations -- you're done! If not, make sure that you go back over the instructions. 
+    * If you run into any issues with the code I provided, the problem is likely found in your implementation of the classes, interfaces, and enum in the class library.
+
 # Act I Conclusion
 Congratulations! You have completed Act I of this walkthrough. There will be more to come, but this is likely going to be one of the more involved pieces of this app development. If things aren't working properly, make sure that you've followed the instructions carefully. 
 
