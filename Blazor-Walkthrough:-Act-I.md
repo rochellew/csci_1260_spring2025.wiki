@@ -48,6 +48,8 @@ Assuming you have followed the instructions so far, you should now see a newly-c
 
 > 🧙 *Wizard Wisdom*: Make sure that you're opening the `.sln` file when you're working on these projects (double-click it in File Explorer or open via Visual Studio's interface) as you will not be able to take advantage of the tools Visual Studio offers when working with projects if you fail to do so.
 
+> 🧙 *Wizard Wisdom*: If you ever lose the Solution Explorer pane in Visual Studio, do not fret! Click `View` in the ribbon at the top, and select `Solution Explorer` to conjure it back! If you're a fan of hotkeys, you can also press `Ctrl+Alt+L` to do the same thing.
+
 We now want to create a **second project** as part of the solution. This second project will be a class library that will contain all of our model classes used in the Blazor application. 
 
 > 🧙 *Wizard Wisdom*: It is always a good idea to separate your code in ways that make sense for the given scenario; here, we are going to use some object-oriented programming to simulate a virtual book of creatures and plants. As such, it makes sense to put all of the classes and interfaces (known as models) in a separate project to keep our work organized and clean. 
@@ -61,3 +63,14 @@ We now want to create a **second project** as part of the solution. This second 
 Your solution explorer should now show two projects as part of the `TomeSolution` solution: `TomeBlazorProject` and `TomeLibraryProject`. 
 
 > 🧙 *Wizard Wisdom*: Just because we have created a new class library does NOT mean that our Blazor project can access it. We need to add something called a **project reference** to our Blazor project in order to make that happen. And, as luck would have it, I am going to help you do that next!
+
+## Step 3: Adding a Project Reference
+
+By adding a reference to our newly-created class library project, we can allow our Blazor project to access the classes within it. This is necessary if we want to use our models in the Blazor application, which we absolutely do. 
+
+1. Right-click on the `TomeBlazorProject` project in the Solution Explorer, and select `Add` -> `Project Reference...` to open the Reference Manager.
+2. In the reference manager, select 'Solution' under the 'Projects' group on the lefthand side of the window (this should be selected by default). You should see `TomeLibraryProject` here. Check the box next to its name, and click 'OK'.
+
+You now have a project reference to your class library in the Blazor project! To verify that this worked, in the Blazor Project, expand the 'Dependencies' dropdown, then 'Projects', and you should see `TomeLibraryProject` listed.
+
+> 🧙 *Wizard Wisdom*: While we don't have any code written in either project yet, getting the references set up will help us out in the long run. The next steps of the walkthrough will detail setting up the class library and displaying some basic information via the Blazor app.
