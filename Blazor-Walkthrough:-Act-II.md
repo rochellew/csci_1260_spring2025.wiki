@@ -10,7 +10,7 @@
 <img src="https://github.com/user-attachments/assets/a9750553-3701-498e-bc87-ce9238b9ccad" width = 100 alt="NPC art by William H. Rochelle">
 </p>
 
-# Task 1: Creating a JSON File for Creatures
+## Task 1: Creating a JSON File for Creatures
 In `TomeBlazorProject`, you should have a folder called `wwwroot`. This is intended to contain your `.css` files, images, and other resources. We are going to add a `.json` file here that contains some creatures. 
 
 Assuming you have followed the instructions in the previous guide, this should be a relatively simple process. 
@@ -67,7 +67,7 @@ Assuming you have followed the instructions in the previous guide, this should b
 
 > 🧙 *Wizard Wisdom*: You will need to change the value of `IsHostile` to `true` or `false` depending on what kind of creature you create. Also, recall that in class on Monday, we said that `enum` values needed to be stored in JSON as their numerical counterparts -- this is not necessarily true, as we'll see later in the tutorial. Use the name of the `Rarity` `enum` (e.g., "Common", "Mythical", etc.) rather than a number. 
 
-# Task 2: Updating `OrganismService`
+## Task 2: Updating `OrganismService`
 Now that we have some data (a list of at least 5 JSON creatures) in `creatures.json`, we want to modify `OrganismService` to be able to return a .NET `List<Creature>` to a new Razor page. 
 
 Navigate to `OrganismService.cs`. 
@@ -121,7 +121,7 @@ return creatures ?? new List<Creature>();
 
 > 🧙 *Wizard Wisdom*: While I provided much of the code for this change to `OrganismService`, I would encourage you to take a look at it and try to figure out what's going on. Additionally, you should still have the previous two methods we made last time: `GetSampleCreature` and `GetSamplePlant`.
 
-# Task 3: Modifying `Program.cs`
+## Task 3: Modifying `Program.cs`
 Remember that we registered `OrganismService` in our `Program.cs` file so it can be used in our application. We want to change that registration as well as register one more service to make sure everything will work properly when we create our Razor page. Open `Program.cs` in `TomeBlazorProject`.
 
 The first thing we want to do is register a new scoped service so the `HttpClient` will work properly when reading our JSON data. Assuming you named the variables properly in the previous steps, this should be a simple copy/paste job.
@@ -248,7 +248,7 @@ else
 
 At this point, you should be good to run the application. You will likely still see the home page from the last tutorial. Add `/creatures` to the end of the URL in your web browser to see the Creatures page you just made. Click around on the different creature cards to make sure everything works properly. 
 
-# Task 5: Finishing Touches
+## Task 5: Finishing Touches
 Here's where you can flex your web design skills! Add the following to the HTML and CSS of the application to finish this tutorial up.
 
 1. Create a navbar component that all of the pages share that includes a link to the Creatures page.
