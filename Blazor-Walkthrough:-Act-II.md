@@ -67,7 +67,7 @@ Assuming you have followed the instructions in the previous guide, this should b
 
 > 🧙 *Wizard Wisdom*: You will need to change the value of `IsHostile` to `true` or `false` depending on what kind of creature you create. Also, recall that in class on Monday, we said that `enum` values needed to be stored in JSON as their numerical counterparts -- this is not necessarily true, as we'll see later in the tutorial. Use the name of the `Rarity` `enum` (e.g., "Common", "Mythical", etc.) rather than a number. 
 
-# Step 2: Updating `OrganismService`
+# Task 2: Updating `OrganismService`
 Now that we have some data (a list of at least 5 JSON creatures) in `creatures.json`, we want to modify `OrganismService` to be able to return a .NET `List<Creature>` to a new Razor page. 
 
 Navigate to `OrganismService.cs`. 
@@ -140,7 +140,7 @@ builder.Services.AddScoped(sp =>
     - You can do this by changing the method from `AddScoped` to `AddSingleton` and nothing else needs to change.
 
 
-# Step 3: Adding a new Razor page for Creatures and `CSS` Styling
+# Task 4: Adding a new Razor page for Creatures and `CSS` Styling
 
 Now that we have modified the service, and ensured that everything will work properly behind the scenes, let's add a Razor page to see if all that work paid off! Find the `Components` folder in the `TomeBlazorProject` root directory to get started.
 
@@ -248,7 +248,7 @@ else
 
 At this point, you should be good to run the application. You will likely still see the home page from the last tutorial. Add `/creatures` to the end of the URL in your web browser to see the Creatures page you just made. Click around on the different creature cards to make sure everything works properly. 
 
-# Step 4: Finishing Touches
+# Task 5: Finishing Touches
 Here's where you can flex your web design skills! Add the following to the HTML and CSS of the application to finish this tutorial up.
 
 1. Create a navbar component that all of the pages share that includes a link to the Creatures page.
