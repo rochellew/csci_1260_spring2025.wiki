@@ -251,11 +251,16 @@ At this point, you should be good to run the application. You will likely still 
 # Step 4: Finishing Touches
 Here's where you can flex your web design skills! Add the following to the HTML and CSS of the application to finish this tutorial up.
 
-1. Create a navbar component that all of the pages share.
+1. Create a navbar component that all of the pages share that includes a link to the Creatures page.
     - I would recommend adding `NavbarComponent` somewhere in the `Components` folder, then including it in `MainLayout.razor` before the `@body` line.
 2. Create some CSS in `app.css` to style the navbar properly.
 3. Modify the Razor and/or CSS to differentiate between different levels of `Rarity` visually (e.g., the *Common* label is blue, while the *Mythical* label is purple). 
 
+Below is a screenshot for what your webpage should look like, as well as an example navbar.
+
+<p align = "center">
+<img src="https://github.com/user-attachments/assets/86d34bc7-03ec-4aa2-93ed-eed1917aa130" width = 400 alt="Web page by William H. Rochelle">
+</p>
 
 # Conclusion
 You did it! Congratulations on finishing up the second tutorial. The next steps will be the inclusion of lambda and LINQ as well as some debugging tips. See you next time.
