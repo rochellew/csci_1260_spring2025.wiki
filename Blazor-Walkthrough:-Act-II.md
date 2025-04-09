@@ -259,7 +259,7 @@ Here's where you can flex your web design skills! Add the following to the HTML 
 Below is a screenshot for what your webpage should look like, as well as an example navbar.
 
 <p align = "center">
-<img src="https://github.com/user-attachments/assets/86d34bc7-03ec-4aa2-93ed-eed1917aa130" width = 400 alt="Web page by William H. Rochelle">
+<img src="https://github.com/user-attachments/assets/86d34bc7-03ec-4aa2-93ed-eed1917aa130" width = 750 alt="Web page by William H. Rochelle">
 </p>
 
 # Conclusion
