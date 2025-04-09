@@ -140,7 +140,7 @@ builder.Services.AddScoped(sp =>
     - You can do this by changing the method from `AddScoped` to `AddSingleton` and nothing else needs to change.
 
 
-# Task 4: Adding a new Razor page for Creatures and `CSS` Styling
+## Task 4: Adding a new Razor page for Creatures and `CSS` Styling
 
 Now that we have modified the service, and ensured that everything will work properly behind the scenes, let's add a Razor page to see if all that work paid off! Find the `Components` folder in the `TomeBlazorProject` root directory to get started.
 
