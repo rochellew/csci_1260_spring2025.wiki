@@ -1,6 +1,16 @@
 # Digital Tome of Magical Flora and Fauna: Chapter IV
-![Wizard](https://github.com/user-attachments/assets/6cc67725-1579-4f1a-a862-9e67dae90aa1)
 
+> 🧙 "Peace and blessings upon you, traveler! You have already encountered my two brothers, which just leaves me, the `GREEN WIZARD`. I have discovered a new plant, and would love to add it to the catalogue when you have completed it. I should probably avoid touching it for now, though... 
+> 
+> My brother the Red Wizard asked you to create a page for the creatures encountered by the *Mysterious Traveler*, and now I will task you with creating a page for the plant life. 
+> 
+> This time, rather than simply listing out the items, we're going to create something called an **image carousel** which will automatically cycle through all of the plants you choose to include in the inaugural data set. 
+>
+> Best of luck!"
+
+<p align = "center">
+<img src="https://github.com/user-attachments/assets/6cc67725-1579-4f1a-a862-9e67dae90aa1" width = 100 alt="NPC art by William H. Rochelle">
+</p>
 
 # Task 1: Generate Plant Data
 
@@ -9,7 +19,7 @@
 1. In `/wwwroot/data` or `/wwwroot` (wherever you made `creatures.json`), create a new file called `plants.json`. 
 2. Create the JSON collection of plants, making sure you're following the attribute names and data types from the `Plant` class.
 
-Remember to create a collection of JSON objects, you need to encapsulate the objects (`{}`) in brackets (`[]`) to indicate they are part of a collection and separate them by commas. Reference `creatures.json` if you need a refresher.
+> 🧙 *Wizard Wisdom*: Remember, in order to create a collection of JSON objects, you need to encapsulate the objects (`{}`) in brackets (`[]`) to indicate they are part of a collection and separate them by commas. Reference `creatures.json` if you need a refresher.
 
 3. Populate this JSON file with enough appropriate keys and values for **at least** five plants. 
 
