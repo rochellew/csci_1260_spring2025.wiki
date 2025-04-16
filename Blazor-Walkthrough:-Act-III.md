@@ -1,0 +1,116 @@
+# Title
+
+# Task 1: Generate Plant Data
+
+## Step 1: Create JSON File
+
+1. In `/wwwroot/data` or `/wwwroot` (wherever you made `creatures.json`), create a new file called `plants.json`. 
+2. Create the JSON collection of plants, making sure you're following the attribute names and data types from the `Plant` class.
+
+Remember to create a collection of JSON objects, you need to encapsulate the objects (`{}`) in brackets (`[]`) to indicate they are part of a collection and separate them by commas. Reference `creatures.json` if you need a refresher.
+
+3. Populate this JSON file with enough appropriate keys and values for **at least** five plants. 
+
+## Step 2: Modify `OrganismService`
+Now that we have some plant data, let's update `OrganismService.cs` to be able to deserialize these plants into a `List<Plant>` and return it. We will create a structure called a *circular queue* in a few steps. 
+
+1. Create a method called `GetPlantsFromJson` based on the following criteria. 
+    * Has the `public` modifier
+    * Is marked as `async`
+    * Returns a `Task<List<Plant>>`
+    * Has no parameter variable definitions
+2. Use the `GetCreaturesFromJson` method from the last tutorial as a template for the method body, but change *creature* to *plant* where needed. 
+
+# Task 2: Generating a new View
+
+## Step 1: Create the Razor Component
+
+1. In `/Components/Pages`, create a new `.razor` component called `Plants.razor`. 
+2. Paste the following code into `Plants.razor` in order to create the new view.
+
+```razor
+@page "/plants"
+@using TomeLibraryProject
+@inject TomeBlazorProject.Services.OrganismService OrganismService
+
+<h2>Magical Plants</h2>
+
+@if (plants is null || plants.Count == 0)
+{
+    <p>Loading plants...</p>
+}
+else
+{
+    <div class="plant-carousel">
+        <img src="@CurrentPlant.ImageUrl" alt="@CurrentPlant.Name" />
+        <h3>@CurrentPlant.Name (@CurrentPlant.Rarity)</h3>
+        <p>@CurrentPlant.Description</p>
+        <p><strong>Bloom Season:</strong> @CurrentPlant.BloomSeason</p>
+        <p><strong>Medicinal:</strong> @(CurrentPlant.IsMedicinal ? "Yes" : "No")</p>
+        <p><strong>Poisonous:</strong> @(CurrentPlant.IsPoisonous ? "Yes" : "No")</p>
+
+        <div class="controls">          
+            <button @onclick="RotateLeft">⟵ Previous</button>
+            <button @onclick="RotateRight">Next ⟶</button>
+        </div>
+    </div>
+}
+
+@code {
+    private Queue<Plant> plants = new();
+    private Plant CurrentPlant => plants.Peek();
+
+    private System.Timers.Timer? carouselTimer;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var list = await OrganismService.GetPlantsFromJson();
+        if (list is not null)
+        {
+            foreach (var plant in list)
+                plants.Enqueue(plant);
+
+            StartTimer();
+        }
+    }
+
+    private void RotateRight()
+    {
+        if (plants.Count == 0) return;
+
+        var front = plants.Dequeue();
+        plants.Enqueue(front);
+    }
+
+    private void RotateLeft()
+    {
+        if (plants.Count == 0) return;
+
+        var tempList = plants.ToList();
+        var last = tempList[^1];
+        tempList.RemoveAt(tempList.Count - 1);
+        plants = new Queue<Plant>(new[] { last }.Concat(tempList));
+    }
+
+    private void StartTimer()
+    {
+        carouselTimer = new System.Timers.Timer(6000); // 6 seconds
+        carouselTimer.Elapsed += (_, _) =>
+        {  
+            InvokeAsync(() =>
+            {
+                RotateRight();
+                StateHasChanged();
+            });
+        };
+        carouselTimer.AutoReset = true;
+        carouselTimer.Start();
+    }
+
+    public void Dispose()
+    {
+        carouselTimer?.Stop();
+        carouselTimer?.Dispose();
+    }
+}
+```
