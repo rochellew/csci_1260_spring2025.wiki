@@ -116,9 +116,11 @@ else
 ```
 3. Take a few minutes to familiarize yourself with what the code is doing -- run the program and watch how the timer works with the carousel as well as the buttons to rotate left and right through the images.
 
+
+## Step 2: Styling
 You will likely note that things do not *look* particularly great at the moment, so let's add some CSS!
 
-4. Add the following CSS to `.app.css` (do not replace anything, just add it to the end).
+1. Add the following CSS to `.app.css` (do not replace anything, just add it to the end).
 
 ```css
 .plant-carousel {
@@ -166,3 +168,13 @@ You will likely note that things do not *look* particularly great at the moment,
     gap: 1rem;
 }
 ```
+
+# Task 3: On Your Own
+
+There are a few more things that will make this page really pop -- and you've got to figure them out on your own!
+
+1. Add some custom styling to indicate whether a given plant is poisonous or not (e.g., color the text next to "Poisonous" on the page a certain color whether the plant is or is not poisonous).
+2. Add some custom styling to indicate the rarity of the plant (e.g., the background color of the carousel `div` could change depending on the rarity of the given plant.
+3. Add a feature to pause the timer so the images will pause their automatic rotation through the carousel.
+
+These three features need to be present in order to receive credit for this portion of the tutorial. 
