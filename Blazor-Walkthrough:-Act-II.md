@@ -1,6 +1,6 @@
 # Digital Tome of Magical Flora & Fauna - Chapter II
 
-> 🧙 "Oh hello, intrepid developer! I see you have met my brother and already started on this project! It's wonderful to have you here.
+> 🧙 "Oh hello, intrepid developer! I see you have met my brother the `BLUE WIZARD` and already started on this project! It's wonderful to have you here.
 >
 > In this section of the tutorial, you will learn to create a JSON file and populate a new view with the data. Are you ready? If so, let's get started!
 >
