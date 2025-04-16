@@ -114,3 +114,55 @@ else
     }
 }
 ```
+3. Take a few minutes to familiarize yourself with what the code is doing -- run the program and watch how the timer works with the carousel as well as the buttons to rotate left and right through the images.
+
+You will likely note that things do not *look* particularly great at the moment, so let's add some CSS!
+
+4. Add the following CSS to `.app.css` (do not replace anything, just add it to the end).
+
+```css
+.plant-carousel {
+    text-align: center;
+    max-width: 600px;
+    margin: auto;
+    padding: 1rem;
+    background: #fefefe;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+    .plant-carousel img {
+        max-height: 200px;
+        border-radius: 12px;
+        margin-bottom: 1rem;
+    }
+
+.controls {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+    .controls button {
+        padding: 0.5rem 1rem;
+        border: none;
+        background-color: #4b3f72;
+        color: white;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+        .controls button:hover {
+            background-color: #6c5ce7;
+        }
+
+.controls {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+```
