@@ -1,4 +1,6 @@
-# Title
+# Digital Tome of Magical Flora and Fauna: Chapter IV
+![Wizard](https://github.com/user-attachments/assets/6cc67725-1579-4f1a-a862-9e67dae90aa1)
+
 
 # Task 1: Generate Plant Data
 
