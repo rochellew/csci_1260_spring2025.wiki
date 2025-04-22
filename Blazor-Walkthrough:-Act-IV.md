@@ -39,7 +39,7 @@ public async Task<Dictionary<Rarity, List<IOrganism>>> GetOrganismsGroupedByRari
 
 # Task 2: Creating a new View
 
-> 😈 "We now have the means to generate the data, represented with a `Dictionary` and returned via the method in `OrganismService`. Let's now add a `.razor` page to generate a view. Just like before, I will give you some of the code, but expect you to fill in the gaps."
+> 😈 "We now have the means to generate the data, represented with a `Dictionary` and returned via the method in `OrganismService`. Let's now add a `.razor` page to generate a view. I'll give you most of the code here, but will have you complete one line yourself for the *hell* of it."
 
 ## Step 1: Creating the Razor Component
 
@@ -47,6 +47,7 @@ public async Task<Dictionary<Rarity, List<IOrganism>>> GetOrganismsGroupedByRari
 2. Update your navbar component to include a link to `/organisms`. 
 3. Copy and paste the following code, replacing the default contents of `Organisms.razor`, if necessary.
 
+### HTML/Razor Content
 ```razor
 @page "/organisms"
 @inject TomeBlazorProject.Services.OrganismService OrganismService
@@ -116,7 +117,10 @@ else
         }
     }
 }
+```
 
+### Razor `@code` Section:
+```razor
 @code {
     private Dictionary<Rarity, List<IOrganism>>? GroupedOrganisms;
     private Rarity? SelectedRarity;
@@ -160,3 +164,22 @@ else
         return organisms;
     }
 }
+```
+## Step 2: Add Styling
+1. Navigate to `app.css` in `/wwwroot`. 
+2. Add styling for the following CSS classes:
+    * `controls-bar`
+    * `filter-sort-controls`
+        * `filter-sort-controls input`
+        * `filter-sort-controls select`
+
+## Step 3: Add More Data
+1. Navigate to `creatures.json` and `plants.json` in `/wwwroot/data` (or wherever your `.json` files are located).
+2. Add at least five more creatures to `creatures.json`.
+    * Make sure that each field has a value (e.g., each creature needs a unique image URL)
+3. Add at least five more plants to `plants.json`.
+    * Make sure that each field has a value (e.g., each plant needs a unique image URL)
+
+
+# Conclusion
+> 😈 "Thank you for your help, intrepid developer. Hopefully, this guide has served you well in your journey as a programmer. Keep up the good work, and remember, I'll be *seeing* you again!
