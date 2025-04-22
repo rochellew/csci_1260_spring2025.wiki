@@ -48,10 +48,10 @@ public async Task<Dictionary<Rarity, List<IOrganism>>> GetOrganismsGroupedByRari
 3. Copy and paste the following code, replacing the default contents of `Organisms.razor`, if necessary.
 
 ```razor
-@page "/organism-index"
-@inject MagicalExplorerApp.Services.OrganismService OrganismService
+@page "/organisms"
+@inject TomeBlazorProject.Services.OrganismService OrganismService
 
-<h2>📚 Magical Explorer's Encyclopedia</h2>
+<h2>Mysterious Traveler's Field Guide</h2>
 
 @if (GroupedOrganisms == null)
 {
@@ -81,7 +81,7 @@ else
 
     @if (SelectedRarity != null)
     {
-        var filtered = GetFilteredAndSortedOrganisms();
+        // TODO: Use the method that returns filtered and sorted organisms, and store them in a variable called 'filtered'
 
         <h3>@SelectedRarity Organisms (@filtered.Count)</h3>
 
